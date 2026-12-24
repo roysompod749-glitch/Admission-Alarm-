@@ -9,12 +9,13 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Download and unzip project
+      - name: Download, unzip, and fix
         run: |
           curl -fsSL -o repo.zip https://github.com/roysompod749-glitch/Admission-Alarm-/archive/refs/heads/main.zip
           unzip -o repo.zip
           mv Admission-Alarm--main/* .
           unzip -o HSC26_Routine_Alarm*.zip
+          sed -i 's/ACTION_REQUEST_EXACT_ALARM/ACTION_REQUEST_SCHEDULE_EXACT_ALARM/g' app/src/main/java/com/sompod/hsc26alarm/MainActivity.kt
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
