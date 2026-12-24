@@ -9,11 +9,12 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
-      - name: Unzip project
-        run: unzip -o HSC26_Routine_Alarm*.zip
+      - name: Download and unzip project
+        run: |
+          curl -fsSL -o repo.zip https://github.com/roysompod749-glitch/Admission-Alarm-/archive/refs/heads/main.zip
+          unzip -o repo.zip
+          mv Admission-Alarm--main/* .
+          unzip -o HSC26_Routine_Alarm*.zip
       - uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
